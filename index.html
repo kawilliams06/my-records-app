@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' https://api.anthropic.com; worker-src 'self' blob:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My health records</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f6f8fe" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0a1330" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My records">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css"></head><body>
+<nav id="side" aria-label="Sections"></nav><main id="app"><p style="padding:40px 0">Opening your records…</p></main><nav id="pill" aria-label="Quick links" hidden></nav>
+<button id="bub" data-a="chat" aria-label="Open assistant" hidden><svg class="i" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 20l1.6-4.4A7.5 7.5 0 1 1 20 11.5z"/><path d="M8.5 11.5h1.8l1.2-2.5 1.6 5 1.1-2.5h1.6"/></svg></button>
+<section id="chat" hidden aria-label="Assistant"><header><div><h3>Assistant</h3><small>Answers from your records</small></div><button data-a="unchat">Close</button></header><div id="log" aria-live="polite"></div><form novalidate data-f="chat"><input id="f-chat" aria-label="Your question" placeholder="Ask about your records" autocomplete="off" maxlength="2000"><button id="cs">Send</button></form></section>
+<dialog id="dlg"></dialog><div id="toast" popover="manual" role="status"></div>
+<input type="file" id="pick" multiple hidden aria-label="Choose record files" accept=".pdf,.xml,.json,.ndjson,.zip,.txt,.csv,.html,.htm,.docx,image/jpeg,image/png,image/webp,image/gif">
+<input type="file" id="snap" multiple hidden aria-label="Choose photos" accept="image/jpeg,image/png,image/webp">
+<script src="phone.js"></script><script src="read.js"></script><script src="app.js"></script>
+</body></html>

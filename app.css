@@ -115,3 +115,13 @@ main{padding-top:calc(20px + var(--st));padding-bottom:calc(130px + var(--sb))}
 .lock{padding-top:calc(24px + var(--st));padding-bottom:calc(24px + var(--sb))}
 html{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 canvas.pic{display:block;width:100%;height:auto;margin-bottom:10px;background:#fff}.raw{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem}
+
+/* nothing cut off: --lo and --hi are how much of the bottom and top edge is out of sight, --kb is the keyboard (all set by fit.js) */
+:root{--lo:0px;--hi:0px;--kb:0px}
+#pill{bottom:calc(18px + var(--lo) + var(--sb)*.6)}#bub{bottom:calc(16px + var(--lo) + var(--sb)*.6)}
+#chat{bottom:calc(12px + max(var(--lo),var(--kb)) + var(--sb)*.6);height:min(620px,calc(100dvh - 24px - var(--hi) - max(var(--lo),var(--kb)) - var(--st) - var(--sb)*.6))}
+#toast{top:calc(16px + var(--hi) + var(--st))}
+dialog{margin-bottom:max(var(--lo),var(--kb));max-height:calc(100dvh - 40px - var(--hi) - max(var(--lo),var(--kb)) - var(--st))}@media(min-width:700px){dialog{margin-top:auto;margin-bottom:auto;max-height:calc(100dvh - 40px - 2*max(var(--hi),max(var(--lo),var(--kb))))}}
+body::after{content:"";display:block;height:var(--lo)}
+.lock{border:0 solid #123c91;border-width:var(--hi) 0 max(var(--lo),var(--kb))}.in #side{padding-bottom:calc(24px + var(--lo));padding-top:calc(24px + var(--hi))}
+@media(max-height:480px){#chat{bottom:calc(6px + max(var(--lo),var(--kb)) + var(--sb)*.6);height:calc(100dvh - 12px - var(--hi) - max(var(--lo),var(--kb)) - var(--st) - var(--sb)*.6)}}

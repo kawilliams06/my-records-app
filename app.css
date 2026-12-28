@@ -125,3 +125,5 @@ dialog{margin-bottom:max(var(--lo),var(--kb));max-height:calc(100dvh - 40px - va
 body::after{content:"";display:block;height:var(--lo)}
 .lock{border:0 solid #123c91;border-width:var(--hi) 0 max(var(--lo),var(--kb))}.in #side{padding-bottom:calc(24px + var(--lo));padding-top:calc(24px + var(--hi))}
 @media(max-height:480px){#chat{bottom:calc(6px + max(var(--lo),var(--kb)) + var(--sb)*.6);height:calc(100dvh - 12px - var(--hi) - max(var(--lo),var(--kb)) - var(--st) - var(--sb)*.6)}}
+/* iPhones zoom in, and stay zoomed, on any box with text under 16px */
+input,select,textarea{font-size:max(16px,1rem)}

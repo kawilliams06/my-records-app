@@ -12,7 +12,7 @@ const ft=t=>new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour
 const rdDate=x=>{x=x.trim();if(!x)return'';let m,y,mo,d;if(m=x.match(/^(\d{4})(?:[-\/](\d{1,2})(?:[-\/](\d{1,2}))?)?$/))[,y,mo,d]=m;else if(m=x.match(/^(\d{1,2})[-\/](\d{4})$/))[,mo,y]=m;else if(m=x.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/))[,mo,d,y]=m;else{const t=new Date(x);if(isNaN(t)||!/[a-z]/i.test(x)||!/\d{4}/.test(x))return null;return/^[a-z]+\.?,? \d{4}$/i.test(x)?iso(t).slice(0,7):iso(t)}
 if(+y<1900||+y>2100||mo&&(+mo<1||+mo>12))return null;if(d){const t=new Date(+y,mo-1,+d);if(t.getMonth()!==mo-1||+d<1)return null}return y+(mo?'-'+p2(+mo):'')+(d?'-'+p2(+d):'')};
 const shD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d?`${+m}/${+d}/${y}`:m?`${+m}/${y}`:y};
-const VER=5;
+const VER=6;
 const U={rt:'home',sub:{lifestyle:'Symptoms',appointments:'Upcoming',results:'All',conditions:'Current',records:'All',me:'Details'},q:'',chat:[],lock:null,load:1},X={};
 let col,ai,assets,dl,web=false,imgs=null,known=new Map();
 const all=()=>[...known.values()],L=k=>all().filter(x=>x.k===k),me=()=>known.get('me')||{},byD=(a,b)=>(b.d||'').localeCompare(a.d||'')||a.n?.localeCompare(b.n||'')||0;
